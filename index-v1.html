@@ -1,0 +1,904 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PERSONAX - Personality Development Session</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { margin: 0; }
+
+    :root {
+      --bg: #08111f;
+      --bg-2: #0d1a30;
+      --text: #f3f6ff;
+      --muted: rgba(243, 246, 255, 0.68);
+      --line: rgba(255, 255, 255, 0.10);
+      --shadow: 0 24px 80px rgba(0, 0, 0, 0.40);
+      --font: 'Space Grotesk', sans-serif;
+      --mono: 'Space Mono', monospace;
+      --accent: #7dd3fc;
+      --accent-soft: rgba(125, 211, 252, 0.16);
+      --pink: #f472b6;
+      --gold: #fbbf24;
+      --green: #34d399;
+      --violet: #a78bfa;
+      --cyan: #22d3ee;
+      --orange: #f59e0b;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-snap-type: y proximity;
+      overflow-x: hidden;
+      background:
+        radial-gradient(circle at top left, rgba(125, 211, 252, 0.12), transparent 34%),
+        radial-gradient(circle at 85% 10%, rgba(244, 114, 182, 0.10), transparent 28%),
+        linear-gradient(180deg, #09111f 0%, #0a1322 45%, #07101b 100%);
+      color: var(--text);
+    }
+
+    body {
+      font-family: var(--font);
+      min-height: 100vh;
+      overflow-x: hidden;
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.03), transparent 50%),
+        radial-gradient(circle at 50% 100%, rgba(59, 130, 246, 0.10), transparent 38%),
+        linear-gradient(180deg, var(--bg), var(--bg-2));
+    }
+
+    body::after {
+      content: '';
+      position: fixed;
+      inset: -20vmax;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 25%, rgba(244, 114, 182, 0.18), transparent 18%),
+        radial-gradient(circle at 78% 18%, rgba(34, 211, 238, 0.16), transparent 16%),
+        radial-gradient(circle at 74% 78%, rgba(251, 191, 36, 0.14), transparent 18%),
+        radial-gradient(circle at 14% 82%, rgba(52, 211, 153, 0.12), transparent 18%);
+      filter: blur(16px);
+      opacity: 0.8;
+      animation: floatGlow 18s ease-in-out infinite alternate;
+      z-index: 0;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 48px 48px;
+      mask-image: radial-gradient(circle at center, black 0%, transparent 76%);
+      opacity: 0.45;
+      z-index: 0;
+    }
+
+    .page { position: relative; z-index: 1; }
+    .section { scroll-snap-align: start; min-height: 100vh; position: relative; }
+
+    .hero { display: grid; place-items: center; padding: 48px 20px 56px; overflow: hidden; }
+    .hero-inner { width: min(1180px, 100%); display: grid; grid-template-columns: 1.3fr 0.9fr; gap: clamp(20px, 3vw, 30px); align-items: end; }
+    .hero-copy { padding: 28px 0; min-width: 0; }
+
+    .hero-copy::before {
+      content: '';
+      position: absolute;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(125, 211, 252, 0.22), transparent 68%);
+      filter: blur(6px);
+      transform: translate(-12%, -10%);
+      animation: pulseOrb 8s ease-in-out infinite;
+      z-index: -1;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: rgba(255,255,255,0.03);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      animation: rise 0.9s ease both;
+    }
+
+    .eyebrow-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #7dd3fc, #f472b6);
+      box-shadow: 0 0 20px rgba(125, 211, 252, 0.6);
+    }
+
+    h1 {
+      margin: 22px 0 18px;
+      font-size: clamp(3.4rem, 9vw, 7.4rem);
+      line-height: 0.9;
+      letter-spacing: -0.06em;
+      max-width: 10ch;
+      animation: rise 1s ease both 0.08s;
+    }
+
+    .hero-lead {
+      max-width: 58ch;
+      margin: 0;
+      color: var(--muted);
+      font-size: clamp(1rem, 1.65vw, 1.18rem);
+      line-height: 1.8;
+      animation: rise 1s ease both 0.18s;
+    }
+
+    .hero-tagline {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.04);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      animation: rise 1s ease both 0.24s, shimmer 4s linear infinite;
+      background-image: linear-gradient(135deg, rgba(255,255,255,0.06), rgba(255,255,255,0.14), rgba(255,255,255,0.06));
+      background-size: 200% 200%;
+    }
+
+    .hero-stats { display: grid; gap: 14px; animation: rise 1s ease both 0.26s; min-width: 0; }
+    .stat {
+      padding: 18px 20px;
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.03));
+      backdrop-filter: blur(14px);
+      box-shadow: var(--shadow);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .stat::after {
+      content: '';
+      position: absolute;
+      inset: auto -20% -30% auto;
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+      animation: drift 7s ease-in-out infinite alternate;
+    }
+
+    .stat strong { display: block; font-size: 1.35rem; margin-bottom: 6px; }
+    .stat span { display: block; color: var(--muted); line-height: 1.55; font-size: 0.95rem; }
+
+    .section-title { width: min(1180px, 100%); margin: 0 auto; padding: 0 20px 18px; }
+    .section-title .kicker { font-family: var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: 0.22em; font-size: 0.72rem; margin-bottom: 10px; }
+    .section-title h2 { margin: 0; font-size: clamp(1.7rem, 3vw, 2.6rem); letter-spacing: -0.04em; }
+    .section-title p { margin: 10px 0 0; max-width: 72ch; color: var(--muted); line-height: 1.7; }
+
+    .board { width: min(1180px, 100%); margin: 0 auto; padding: 0 20px 56px; }
+    .cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
+
+    .card {
+      position: relative;
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.07), rgba(255,255,255,0.03));
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      transition: transform 180ms ease, border-color 180ms ease, background 180ms ease;
+      min-height: 220px;
+      overflow: hidden;
+      animation: cardRise 0.8s ease both;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: auto -24% -24% auto;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background: radial-gradient(circle, var(--accent-soft), transparent 70%);
+      filter: blur(2px);
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255,255,255,0.22);
+      background: linear-gradient(180deg, rgba(255,255,255,0.09), rgba(255,255,255,0.035));
+    }
+
+    .card-top { display: flex; justify-content: space-between; gap: 12px; align-items: start; margin-bottom: 18px; }
+    .member-no { display: inline-flex; align-items: center; gap: 10px; font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--muted); }
+    .chip { display: inline-flex; align-items: center; padding: 7px 10px; border: 1px solid rgba(255,255,255,0.10); border-radius: 999px; font-family: var(--mono); font-size: 0.64rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--text); background: rgba(255,255,255,0.04); max-width: 46%; text-align: right; }
+    .member-row { display: flex; align-items: center; gap: 12px; margin-top: 12px; }
+    .member-photos { display: flex; align-items: center; }
+    .member-photos .avatar + .avatar { margin-left: -10px; }
+
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 14px;
+      display: grid;
+      place-items: center;
+      overflow: hidden;
+      flex: 0 0 auto;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.22);
+      color: var(--text);
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      cursor: zoom-in;
+      transition: transform 180ms ease, box-shadow 180ms ease, border-color 180ms ease;
+    }
+
+    .avatar:hover {
+      transform: translateY(-2px) scale(1.04);
+      border-color: rgba(255,255,255,0.28);
+      box-shadow: 0 16px 36px rgba(0, 0, 0, 0.28);
+    }
+
+    .avatar img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 220ms ease;
+    }
+
+    .avatar:hover img {
+      transform: scale(1.06);
+    }
+
+    .avatar-fallback {
+      background: linear-gradient(135deg, var(--accent-soft), rgba(255,255,255,0.08));
+    }
+
+    .member-meta { display: grid; gap: 2px; }
+    .member-meta strong { font-size: 0.96rem; }
+    .member-meta span { color: var(--muted); font-size: 0.88rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .card h3 { margin: 0; font-size: 1.7rem; letter-spacing: -0.04em; line-height: 1.02; }
+    .role { margin: 10px 0 0; color: var(--accent); font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.18em; text-transform: uppercase; }
+    .summary { margin: 12px 0 0; color: var(--muted); line-height: 1.65; font-size: 0.95rem; position: relative; z-index: 1; }
+    .card-footer { display: flex; justify-content: space-between; align-items: end; gap: 12px; margin-top: 18px; position: relative; z-index: 1; }
+    .task { color: var(--text); font-size: 0.92rem; line-height: 1.5; overflow-wrap: anywhere; }
+    .card .arrow { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; border: 1px solid rgba(255,255,255,0.14); background: rgba(255,255,255,0.04); color: var(--text); flex: 0 0 auto; }
+
+    .overview { width: min(1180px, 100%); margin: 0 auto; padding: 0 20px 56px; display: grid; grid-template-columns: 0.88fr 1.12fr; gap: 18px; align-items: stretch; }
+    .panel { border: 1px solid var(--line); border-radius: 24px; background: rgba(255,255,255,0.04); box-shadow: var(--shadow); overflow: hidden; }
+    .panel-head { padding: 22px 24px 16px; border-bottom: 1px solid var(--line); background: linear-gradient(180deg, rgba(255,255,255,0.06), transparent); }
+    .panel-head h3 { margin: 0 0 8px; font-size: 1.2rem; }
+    .panel-head p { margin: 0; color: var(--muted); line-height: 1.65; font-size: 0.95rem; }
+    .flow { list-style: none; margin: 0; padding: 18px 18px 22px; display: grid; gap: 12px; }
+    .flow li { display: grid; grid-template-columns: 40px 1fr; gap: 14px; align-items: start; padding: 14px; border-radius: 18px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.08); animation: rise 0.9s ease both; }
+    .flow-num { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); border: 1px solid rgba(255,255,255,0.12); font-family: var(--mono); font-size: 0.78rem; }
+    .flow strong { display: block; margin-bottom: 5px; font-size: 1rem; }
+    .flow span { color: var(--muted); line-height: 1.55; font-size: 0.92rem; }
+
+    .detail { position: fixed; inset: 0; z-index: 20; pointer-events: none; }
+    .detail.open { pointer-events: auto; }
+    .detail-veil { position: absolute; inset: 0; background: rgba(3, 8, 16, 0.68); opacity: 0; transition: opacity 220ms ease; backdrop-filter: blur(8px); cursor: pointer; }
+    .detail.open .detail-veil { opacity: 1; }
+    .detail-panel { position: absolute; right: 0; top: 0; bottom: 0; width: min(520px, 92vw); background: linear-gradient(180deg, rgba(8, 17, 31, 0.98), rgba(8, 17, 31, 0.94)); border-left: 1px solid rgba(255,255,255,0.10); transform: translateX(102%); transition: transform 320ms cubic-bezier(0.16, 1, 0.3, 1); overflow-y: auto; box-shadow: var(--shadow); }
+    .detail.open .detail-panel { transform: translateX(0); }
+    .detail-top { height: 4px; background: var(--accent); }
+    .detail-head { padding: 24px; border-bottom: 1px solid var(--line); position: relative; }
+    .close { position: absolute; top: 18px; right: 18px; width: 38px; height: 38px; border-radius: 50%; border: 1px solid rgba(255,255,255,0.12); background: rgba(255,255,255,0.05); color: var(--text); font-size: 1rem; cursor: pointer; }
+    .detail-no { color: var(--accent); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; margin-bottom: 12px; }
+    .detail-name { margin: 0; font-size: clamp(2rem, 4vw, 2.8rem); line-height: 1.02; letter-spacing: -0.04em; }
+    .detail-role { margin-top: 10px; color: var(--muted); line-height: 1.6; }
+    .detail-members { margin-top: 8px; font-family: var(--mono); color: var(--text); font-size: 0.82rem; letter-spacing: 0.08em; text-transform: uppercase; overflow-wrap: anywhere; }
+    .detail-gallery { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 18px; }
+    .detail-gallery .avatar { width: 72px; height: 72px; border-radius: 20px; font-size: 1rem; }
+    .image-viewer {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.9);
+      backdrop-filter: blur(10px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.3s ease;
+    }
+    .image-viewer.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .image-viewer img {
+      max-width: 90%;
+      max-height: 90%;
+      border-radius: 16px;
+      box-shadow: 0 30px 80px rgba(0,0,0,0.6);
+      animation: zoomIn 0.3s ease;
+    }
+    #closeViewer {
+      position: absolute;
+      top: 20px;
+      right: 30px;
+      font-size: 40px;
+      color: white;
+      cursor: pointer;
+      line-height: 1;
+    }
+    .detail-body { padding: 22px 24px 28px; }
+    .detail-block { margin-bottom: 24px; }
+    .detail-label { display: inline-block; margin-bottom: 10px; color: var(--muted); font-family: var(--mono); font-size: 0.68rem; letter-spacing: 0.22em; text-transform: uppercase; }
+    .bio { margin: 0; color: var(--text); line-height: 1.8; font-size: 0.98rem; }
+    .skill-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .skill { padding: 8px 11px; border-radius: 999px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.04); color: var(--text); font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.05em; }
+    .links { display: grid; gap: 10px; }
+    .link { display: flex; align-items: center; gap: 12px; padding: 14px 15px; border-radius: 16px; border: 1px solid rgba(255,255,255,0.10); background: rgba(255,255,255,0.04); text-decoration: none; transition: border-color 180ms ease, transform 180ms ease; }
+    .link:hover { border-color: rgba(255,255,255,0.22); transform: translateY(-1px); }
+    .link-ico { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; font-family: var(--mono); font-size: 0.66rem; background: var(--accent-soft); flex: 0 0 auto; }
+    .link-label { flex: 1; font-size: 0.95rem; }
+    .link-arr { opacity: 0.65; font-size: 0.92rem; }
+    .footer-note { width: min(1180px, 100%); margin: 0 auto; padding: 0 20px 38px; color: var(--muted); font-size: 0.92rem; line-height: 1.7; }
+    .footer-note strong { color: var(--text); }
+
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes cardRise { from { opacity: 0; transform: translateY(28px) scale(0.98); } to { opacity: 1; transform: translateY(0) scale(1); } }
+    @keyframes pulseOrb { 0%, 100% { transform: translate(-12%, -10%) scale(1); opacity: 0.8; } 50% { transform: translate(-8%, -6%) scale(1.06); opacity: 1; } }
+    @keyframes drift { 0% { transform: translate(0, 0); } 100% { transform: translate(-18px, -12px); } }
+    @keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 100% 50%; } }
+    @keyframes floatGlow { from { transform: translate3d(-1%, -1%, 0) scale(1); } to { transform: translate3d(1%, 1%, 0) scale(1.04); } }
+    @keyframes zoomIn { from { transform: scale(0.8); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    @media (max-width: 1100px) {
+      .hero-inner, .overview { grid-template-columns: 1fr; }
+      .hero-stats { max-width: 720px; }
+      .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+
+    @media (max-width: 900px) {
+      .section { min-height: auto; }
+      .hero { padding: 36px 18px 48px; }
+      .hero-copy { padding: 12px 0 0; }
+      .hero-copy::before {
+        width: 220px;
+        height: 220px;
+        transform: translate(-6%, -8%);
+      }
+      h1 {
+        max-width: 100%;
+        font-size: clamp(3rem, 13vw, 5.4rem);
+      }
+      .hero-lead {
+        max-width: 100%;
+      }
+      .cards {
+        grid-template-columns: 1fr;
+      }
+      .card {
+        min-height: 0;
+      }
+      .overview {
+        gap: 16px;
+      }
+    }
+
+    @media (max-width: 760px) {
+      .hero {
+        padding: 28px 16px 40px;
+      }
+      .hero-inner {
+        gap: 18px;
+      }
+      .hero-copy {
+        text-align: center;
+      }
+      .hero-copy::before {
+        left: 50%;
+        transform: translate(-50%, -8%);
+      }
+      .eyebrow,
+      .hero-tagline {
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+      h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(2.6rem, 15vw, 4.4rem);
+      }
+      .hero-lead {
+        font-size: 0.98rem;
+        line-height: 1.7;
+      }
+      .hero-stats {
+        gap: 12px;
+      }
+      .stat {
+        padding: 16px 16px;
+        border-radius: 18px;
+      }
+      .section-title,
+      .board,
+      .overview,
+      .footer-note {
+        padding-left: 16px;
+        padding-right: 16px;
+      }
+      .section-title {
+        padding-bottom: 14px;
+      }
+      .section-title p {
+        max-width: 100%;
+      }
+      .card {
+        padding: 16px;
+        border-radius: 20px;
+      }
+      .card-top {
+        margin-bottom: 14px;
+      }
+      .chip {
+        max-width: none;
+      }
+      .member-row {
+        align-items: flex-start;
+      }
+      .member-meta strong {
+        font-size: 0.92rem;
+      }
+      .member-meta span {
+        font-size: 0.84rem;
+      }
+      .summary {
+        font-size: 0.92rem;
+      }
+      .card-footer {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .card .arrow {
+        width: 38px;
+        height: 38px;
+      }
+      .panel,
+      .detail-panel {
+        border-radius: 20px;
+      }
+      .panel-head {
+        padding: 18px 18px 14px;
+      }
+      .panel-head h3 {
+        font-size: 1.08rem;
+      }
+      .panel-head p {
+        font-size: 0.92rem;
+      }
+      .flow {
+        padding: 16px;
+      }
+      .flow li {
+        grid-template-columns: 36px 1fr;
+        gap: 12px;
+        padding: 12px;
+      }
+      .flow-num {
+        width: 36px;
+        height: 36px;
+        font-size: 0.72rem;
+      }
+      .detail-panel {
+        width: 100vw;
+        border-left: none;
+      }
+      .detail-head,
+      .detail-body {
+        padding-left: 18px;
+        padding-right: 18px;
+      }
+      .detail-name {
+        font-size: clamp(1.7rem, 9vw, 2.3rem);
+      }
+      .detail-gallery .avatar {
+        width: 64px;
+        height: 64px;
+        border-radius: 18px;
+      }
+      .image-viewer img {
+        max-width: 94%;
+        max-height: 84%;
+      }
+      #closeViewer {
+        top: 14px;
+        right: 18px;
+        font-size: 34px;
+      }
+    }
+
+    @media (max-width: 560px) {
+      .hero {
+        padding-bottom: 32px;
+      }
+      .eyebrow,
+      .hero-tagline {
+        width: 100%;
+        border-radius: 18px;
+        letter-spacing: 0.14em;
+      }
+      .member-row {
+        flex-direction: column;
+        gap: 10px;
+      }
+      .member-photos .avatar + .avatar {
+        margin-left: -8px;
+      }
+      .card-footer {
+        gap: 10px;
+      }
+      .flow li {
+        grid-template-columns: 1fr;
+      }
+      .flow-num {
+        margin-bottom: 2px;
+      }
+      .detail-members {
+        letter-spacing: 0.05em;
+      }
+      .detail-gallery {
+        gap: 10px;
+      }
+      .links {
+        gap: 8px;
+      }
+      .link {
+        padding: 12px 13px;
+      }
+      .link-label {
+        font-size: 0.9rem;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .hero,
+      .section-title,
+      .board,
+      .overview,
+      .footer-note {
+        padding-left: 12px;
+        padding-right: 12px;
+      }
+      .hero {
+        padding-top: 22px;
+      }
+      .eyebrow,
+      .hero-tagline,
+      .member-no {
+        font-size: 0.65rem;
+      }
+      .stat strong {
+        font-size: 1.15rem;
+      }
+      .card,
+      .panel {
+        border-radius: 18px;
+      }
+      .card {
+        padding: 14px;
+      }
+      .detail-head,
+      .detail-body {
+        padding-left: 14px;
+        padding-right: 14px;
+      }
+      .close {
+        top: 14px;
+        right: 14px;
+      }
+    }
+
+    .cards .card:nth-child(1) { animation-delay: 0.05s; }
+    .cards .card:nth-child(2) { animation-delay: 0.10s; }
+    .cards .card:nth-child(3) { animation-delay: 0.15s; }
+    .cards .card:nth-child(4) { animation-delay: 0.20s; }
+    .cards .card:nth-child(5) { animation-delay: 0.25s; }
+    .cards .card:nth-child(6) { animation-delay: 0.30s; }
+    .cards .card:nth-child(7) { animation-delay: 0.35s; }
+    .cards .card:nth-child(8) { animation-delay: 0.40s; }
+  </style>
+</head>
+<body>
+  <main class="page">
+    <section class="section hero" id="top">
+      <div class="hero-inner">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> Personality Development Session</div>
+          <h1>PERSONAX</h1>
+          <p class="hero-lead">A student event built to help participants elevate their mindset, evolve their personality, and excel in life.</p>
+          <div class="hero-tagline">Elevate / Evolve / Excel</div>
+        </div>
+        <div class="hero-stats" aria-label="Session summary">
+          <div class="stat"><strong>8 Roles</strong><span>Each responsibility is grouped clearly so the team structure is easy to present.</span></div>
+          <div class="stat"><strong>Modern Layout</strong><span>Cards, spacing, and readable typography make the organizer section presentation-ready.</span></div>
+          <div class="stat"><strong>Click Any Card</strong><span>Open a role card to see the assigned members and what they handle in PERSONAX.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="team">
+      <div class="section-title">
+        <div class="kicker">Organisers and Their Roles</div>
+        <h2>Who does what in PERSONAX</h2>
+        <p>The cards below show each role with the assigned members so you can present the organizer team clearly on a website or slide.</p>
+      </div>
+      <div class="board"><div class="cards" id="cards"></div></div>
+    </section>
+
+    <section class="section">
+      <div class="section-title">
+        <div class="kicker">Event Structure</div>
+        <h2>Simple presentation flow</h2>
+      </div>
+      <div class="overview">
+        <div class="panel">
+          <div class="panel-head">
+            <h3>How the session runs</h3>
+            <p>Use this as the talking track for your website presentation. It explains the sequence from welcome to closing.</p>
+          </div>
+          <ol class="flow">
+            <li><div class="flow-num">01</div><div><strong>Welcome and registration</strong><span>Members greet participants, check attendance, and help everyone settle in.</span></div></li>
+            <li><div class="flow-num">02</div><div><strong>Stage and speaker coordination</strong><span>The core team keeps the event on schedule and ensures every speaker is ready.</span></div></li>
+            <li><div class="flow-num">03</div><div><strong>Activities and engagement</strong><span>Interactive tasks, games, and discussions are handled so the audience stays involved.</span></div></li>
+            <li><div class="flow-num">04</div><div><strong>Documentation and closing</strong><span>Photos, announcements, and final remarks are organized for a smooth finish.</span></div></li>
+          </ol>
+        </div>
+        <div class="panel">
+          <div class="panel-head">
+            <h3>Best way to present it</h3>
+            <p>Introduce the PERSONAX mission first, then move through the role cards to show responsibilities one by one.</p>
+          </div>
+          <div class="panel-head" style="border-bottom:none;">
+            <p style="margin-bottom:14px;">Suggested speaking order:</p>
+            <p style="margin-top:0;">Hosting, presentation, quiz, activity, business presentation, business quiz, business activity, and fun activity.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <p class="footer-note"><strong>Tip:</strong> if you want, I can replace the sample names and responsibilities with your real organizer names and make the page match your college or group branding.</p>
+  </main>
+
+  <aside class="detail" id="detail" aria-hidden="true">
+    <div class="detail-veil" id="detailVeil"></div>
+    <div class="detail-panel" role="dialog" aria-modal="true" aria-labelledby="detailName">
+      <div class="detail-top" id="detailTop"></div>
+      <div class="detail-head">
+        <button class="close" id="closeBtn" aria-label="Close member details">&times;</button>
+        <div class="detail-no" id="detailNo"></div>
+        <h3 class="detail-name" id="detailName"></h3>
+        <div class="detail-role" id="detailRole"></div>
+        <div class="detail-members" id="detailMembers"></div>
+        <div class="detail-gallery" id="detailGallery"></div>
+      </div>
+      <div class="detail-body">
+        <div class="detail-block">
+          <div class="detail-label">About</div>
+          <p class="bio" id="detailBio"></p>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Skills</div>
+          <div class="skill-list" id="detailSkills"></div>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Responsibilities</div>
+          <p class="bio" id="detailTask"></p>
+        </div>
+        <div class="detail-block">
+          <div class="detail-label">Links</div>
+          <div class="links" id="detailLinks"></div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <div id="imageViewer" class="image-viewer" aria-hidden="true">
+    <span id="closeViewer">&times;</span>
+    <img id="viewerImg" src="" alt="">
+  </div>
+
+  <script>
+    const TEAM = [
+      { no: '01', title: 'Hosting', members: 'Sai Gnapika & Varshini', accent: '#7dd3fc', bio: 'Welcomes the audience, introduces the flow, and keeps the event atmosphere confident and engaging.', task: 'Hosts the opening, transitions, and audience interaction.', skills: ['Stage Presence', 'Communication', 'Confidence', 'Timing'], links: ['Run of Show', 'Briefing', 'Microphone'] },
+      { no: '02', title: 'General Presentation', members: 'Harshitha & Aiswarya', accent: '#f472b6', bio: 'Builds and delivers the main presentation deck with clear, polished slides for the event.', task: 'Presents the core PERSONAX content and speaks for the main deck.', skills: ['Slides', 'Design', 'Speaking', 'Content Flow'], links: ['Slides', 'Script', 'Visuals'] },
+      { no: '03', title: 'General Quiz', members: 'Harshitha & Sai Gnapika', accent: '#fbbf24', bio: 'Runs the general quiz segment and keeps participants active with quick, friendly questions.', task: 'Manages quiz questions, answers, and scoring.', skills: ['Quiz Mastery', 'Audience Engagement', 'Speed', 'Coordination'], links: ['Questions', 'Score Sheet', 'Timer'] },
+      { no: '04', title: 'Activity', members: 'Sai Gnapika & Shankar', accent: '#34d399', bio: 'Leads the interactive activity segment to keep the session fun, energetic, and memorable.', task: 'Handles activity instructions, participation, and flow.', skills: ['Games', 'Instructions', 'Crowd Control', 'Energy'], links: ['Activity Plan', 'Materials', 'Timing'] },
+      { no: '05', title: 'Business Presentation', members: 'Mohit Patel & Rishitha', accent: '#fb7185', bio: 'Presents the business-focused section with structure, clarity, and a professional tone.', task: 'Delivers the business presentation segment.', skills: ['Public Speaking', 'Business Concepts', 'Slides', 'Clarity'], links: ['Business Deck', 'Talking Points', 'Slides'] },
+      { no: '06', title: 'Business Quiz', members: 'Bhuvanesh & Shankar', accent: '#a78bfa', bio: 'Prepares and runs the business quiz to reinforce the event\'s business-learning segment.', task: 'Asks questions and keeps the quiz segment on pace.', skills: ['Questions', 'Evaluation', 'Engagement', 'Teamwork'], links: ['Quiz Set', 'Score Sheet', 'Timer'] },
+      { no: '07', title: 'Business Activity', members: 'Varshini & Nikhil Patel', accent: '#22d3ee', bio: 'Guides the business activity through practical discussion and active audience participation.', task: 'Runs the activity and helps participants stay involved.', skills: ['Activity Design', 'Discussion', 'Facilitation', 'Group Work'], links: ['Activity Plan', 'Materials', 'Support'] },
+      { no: '08', title: 'Fun Activity', members: 'Lokesh & Durga Prasad', accent: '#f59e0b', bio: 'Handles the fun segment, keeping the event lively while maintaining a professional finish.', task: 'Leads the fun activity and encourages participation.', skills: ['Games', 'Energy', 'Interaction', 'Crowd Engagement'], links: ['Activity Brief', 'Props', 'Music'] }
+    ];
+
+    const MEMBER_PHOTOS = {
+      'Sai Gnapika': 'Gnapika.jpeg',
+      'Varshini': 'Varshini .jpeg',
+      'Harshitha': 'Harshitha.jpeg',
+      'Aiswarya': 'Aiswarya.jpeg',
+      'Mohit Patel': 'Mohit Patel .jpeg',
+      'Rishitha': 'Rishitha .jpeg',
+      'Nikhil Patel': 'Nikhil Patel.jpeg',
+      'Lokesh': 'Lokesh.jpeg',
+      'Shankar': 'Shankar.jpeg',
+      'Durga Prasad': 'Durga prasad.jpeg',
+      'Bhuvanesh': 'BHUVANESH REDDY.jpeg'
+    };
+
+    const cards = document.getElementById('cards');
+    const detail = document.getElementById('detail');
+    const detailTop = document.getElementById('detailTop');
+    const detailNo = document.getElementById('detailNo');
+    const detailName = document.getElementById('detailName');
+    const detailRole = document.getElementById('detailRole');
+    const detailMembers = document.getElementById('detailMembers');
+    const detailGallery = document.getElementById('detailGallery');
+    const detailBio = document.getElementById('detailBio');
+    const detailSkills = document.getElementById('detailSkills');
+    const detailTask = document.getElementById('detailTask');
+    const detailLinks = document.getElementById('detailLinks');
+    const closeBtn = document.getElementById('closeBtn');
+    const detailVeil = document.getElementById('detailVeil');
+    const viewer = document.getElementById('imageViewer');
+    const viewerImg = document.getElementById('viewerImg');
+    const closeViewer = document.getElementById('closeViewer');
+    const title = 'PERSONAX';
+    let i = 0;
+    const h1 = document.querySelector('h1');
+
+    function syncBodyScrollLock() {
+      document.body.style.overflow = detail.classList.contains('open') || viewer.classList.contains('open') ? 'hidden' : '';
+    }
+
+    function getMemberList(members) {
+      return members.split('&').map(name => name.trim()).filter(Boolean);
+    }
+
+    function getInitials(name) {
+      return name
+        .split(/\s+/)
+        .filter(Boolean)
+        .map(part => part[0])
+        .join('')
+        .slice(0, 2);
+    }
+
+    function renderAvatar(name) {
+      const photo = MEMBER_PHOTOS[name];
+
+      if (photo) {
+        return `
+          <div class="avatar" title="${name}">
+            <img src="${photo}" alt="${name}" onclick="event.stopPropagation(); openImage('${photo}')">
+          </div>
+        `;
+      }
+
+      return `
+        <div class="avatar avatar-fallback" title="${name}" aria-label="${name}">
+          ${getInitials(name)}
+        </div>
+      `;
+    }
+
+    function openImage(src) {
+      viewerImg.src = src;
+      viewer.classList.add('open');
+      viewer.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+    }
+
+    function closeImage() {
+      viewer.classList.remove('open');
+      viewer.setAttribute('aria-hidden', 'true');
+      viewerImg.src = '';
+      syncBodyScrollLock();
+    }
+
+    function typeEffect() {
+      if (i < title.length) {
+        h1.textContent += title.charAt(i);
+        i++;
+        setTimeout(typeEffect, 120);
+      }
+    }
+
+    function buildCards() {
+      cards.innerHTML = TEAM.map((member, index) => `
+        <article class="card" style="--accent:${member.accent};--accent-soft:${member.accent}26" data-index="${index}">
+          <div class="card-top">
+            <div class="member-no">${member.no} <span style="opacity:.5">/</span> 08</div>
+            <div class="chip">Role Card</div>
+          </div>
+          <div class="member-row">
+            <div class="member-photos">${getMemberList(member.members).map(renderAvatar).join('')}</div>
+            <div class="member-meta">
+              <strong>${member.title}</strong>
+              <span>${member.members}</span>
+            </div>
+          </div>
+          <div class="role">${member.title}</div>
+          <p class="summary">${member.bio}</p>
+          <div class="card-footer">
+            <div class="task">${member.task}</div>
+            <div class="arrow">-&gt;</div>
+          </div>
+        </article>
+      `).join('');
+
+      cards.querySelectorAll('.card').forEach(card => {
+        card.addEventListener('click', () => openDetail(Number(card.dataset.index)));
+      });
+    }
+
+    function openDetail(index) {
+      const member = TEAM[index];
+      detail.style.setProperty('--accent', member.accent);
+      detailTop.style.background = `linear-gradient(90deg, ${member.accent}, transparent)`;
+      detailNo.textContent = `Role ${member.no} of 08`;
+      detailName.textContent = member.title;
+      detailRole.textContent = 'Assigned Members';
+      detailMembers.textContent = member.members;
+      detailGallery.innerHTML = getMemberList(member.members).map(renderAvatar).join('');
+      detailBio.textContent = member.bio;
+      detailTask.textContent = member.task;
+      detailSkills.innerHTML = member.skills.map(skill => `<span class="skill">${skill}</span>`).join('');
+      detailLinks.innerHTML = member.links.map(link => `
+        <a class="link" href="#" onclick="return false;">
+          <span class="link-ico">${link.slice(0, 2)}</span>
+          <span class="link-label">${link}</span>
+          <span class="link-arr">-&gt;</span>
+        </a>
+      `).join('');
+      detail.classList.add('open');
+      detail.setAttribute('aria-hidden', 'false');
+      syncBodyScrollLock();
+    }
+
+    function closeDetail() {
+      detail.classList.remove('open');
+      detail.setAttribute('aria-hidden', 'true');
+      syncBodyScrollLock();
+    }
+
+    h1.textContent = '';
+    buildCards();
+    typeEffect();
+    closeBtn.addEventListener('click', closeDetail);
+    detailVeil.addEventListener('click', closeDetail);
+    closeViewer.addEventListener('click', closeImage);
+    viewer.addEventListener('click', closeImage);
+    viewerImg.addEventListener('click', event => event.stopPropagation());
+    document.addEventListener('keydown', event => {
+      if (event.key === 'Escape' && viewer.classList.contains('open')) {
+        closeImage();
+        return;
+      }
+      if (event.key === 'Escape') closeDetail();
+    });
+  </script>
+</body>
+</html>
