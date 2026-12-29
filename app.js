@@ -6,7 +6,7 @@ const EVENT = {   // the visible date and venue text is in index-v1.html
 };
 
 const PEOPLE = {
-  gnapika: 'Gnapika', kavya: 'Kavya', yashashwin: 'Yashaswini', aiswarya: 'Aiswarya',
+  gnapika: 'Gnapika', kavya: 'Kavya', yashashwin: 'Yasaswin', aiswarya: 'Aiswarya',
   manas: 'Manas', madhumita: 'Madhumita', harshitha: 'Harshitha', 'sasi-poornima': 'Sasi Poornima',
   nitish: 'Nitish', 'ram-charan': 'Ramcharan', 'prem-kumar': 'Prem Kumar', 'vidhi-patel': 'Vidhi Patel',
   manvith: 'Manvith', akshaya: 'Akshaya', udayani: 'Udayani', samyukta: 'Samyukta', parinaya: 'Parinaya',
